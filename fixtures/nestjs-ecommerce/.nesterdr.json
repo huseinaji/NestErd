@@ -1,0 +1,23 @@
+{
+  "framework": "nestjs",
+  "orm": "sequelize",
+  "dialect": "postgres",
+  "sources": {
+    "migrations": "./src/database/migrations",
+    "entities": "./src/database/models"
+  },
+  "output": {
+    "directory": "./docs/erd",
+    "formats": [
+      "mermaid",
+      "dbml"
+    ]
+  },
+  "exclude": [
+    "node_modules",
+    "dist",
+    "build",
+    ".git",
+    "coverage"
+  ]
+}

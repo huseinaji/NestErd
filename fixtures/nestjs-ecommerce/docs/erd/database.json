@@ -1,0 +1,503 @@
+{
+  "name": "nestjs-ecommerce-sample",
+  "source": "entities",
+  "dialect": "postgres",
+  "tables": [
+    {
+      "name": "catalog_products",
+      "modelName": "Product",
+      "sourceFile": "src/database/models/product.model.ts",
+      "columns": [
+        {
+          "name": "id",
+          "propertyName": "id",
+          "type": "integer",
+          "rawType": "DataType.INTEGER",
+          "primaryKey": true,
+          "autoIncrement": true,
+          "nullable": false
+        },
+        {
+          "name": "sku",
+          "propertyName": "sku",
+          "type": "varchar(64)",
+          "rawType": "DataType.STRING(64)",
+          "nullable": false,
+          "unique": true
+        },
+        {
+          "name": "title",
+          "propertyName": "title",
+          "type": "varchar(200)",
+          "rawType": "DataType.STRING(200)",
+          "nullable": false
+        },
+        {
+          "name": "price",
+          "propertyName": "price",
+          "type": "decimal(10,2)",
+          "rawType": "DataType.DECIMAL(10, 2)",
+          "nullable": false
+        },
+        {
+          "name": "stock",
+          "propertyName": "stock",
+          "type": "integer",
+          "rawType": "DataType.INTEGER",
+          "nullable": false,
+          "defaultValue": "0"
+        },
+        {
+          "name": "category_id",
+          "propertyName": "categoryId",
+          "type": "integer",
+          "rawType": "DataType.INTEGER",
+          "nullable": false,
+          "references": {
+            "table": "categories",
+            "column": "id"
+          }
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp",
+          "nullable": false
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp",
+          "nullable": false
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_product_title",
+          "columns": [
+            "title"
+          ]
+        }
+      ],
+      "timestamps": true,
+      "underscored": true
+    },
+    {
+      "name": "categories",
+      "modelName": "Category",
+      "sourceFile": "src/database/models/category.model.ts",
+      "columns": [
+        {
+          "name": "id",
+          "propertyName": "id",
+          "type": "integer",
+          "rawType": "DataType.INTEGER",
+          "primaryKey": true,
+          "autoIncrement": true,
+          "nullable": false
+        },
+        {
+          "name": "name",
+          "propertyName": "name",
+          "type": "varchar(100)",
+          "rawType": "DataType.STRING(100)",
+          "nullable": false
+        },
+        {
+          "name": "parent_id",
+          "propertyName": "parentId",
+          "type": "integer",
+          "rawType": "DataType.INTEGER",
+          "nullable": true,
+          "references": {
+            "table": "categories",
+            "column": "id"
+          }
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp",
+          "nullable": false
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp",
+          "nullable": false
+        }
+      ],
+      "timestamps": true,
+      "underscored": true
+    },
+    {
+      "name": "order_items",
+      "modelName": "OrderItem",
+      "sourceFile": "src/database/models/order-item.model.ts",
+      "columns": [
+        {
+          "name": "order_id",
+          "propertyName": "orderId",
+          "type": "uuid",
+          "rawType": "DataType.UUID",
+          "primaryKey": true,
+          "nullable": false,
+          "references": {
+            "table": "orders",
+            "column": "id"
+          }
+        },
+        {
+          "name": "product_id",
+          "propertyName": "productId",
+          "type": "integer",
+          "rawType": "DataType.INTEGER",
+          "primaryKey": true,
+          "nullable": false,
+          "references": {
+            "table": "catalog_products",
+            "column": "id"
+          }
+        },
+        {
+          "name": "quantity",
+          "propertyName": "quantity",
+          "type": "integer",
+          "rawType": "DataType.INTEGER",
+          "nullable": false
+        },
+        {
+          "name": "unit_price",
+          "propertyName": "unitPrice",
+          "type": "decimal(10,2)",
+          "rawType": "DataType.DECIMAL(10, 2)",
+          "nullable": false
+        }
+      ],
+      "timestamps": false,
+      "underscored": true
+    },
+    {
+      "name": "orders",
+      "modelName": "Order",
+      "sourceFile": "src/database/models/order.model.ts",
+      "columns": [
+        {
+          "name": "id",
+          "propertyName": "id",
+          "type": "uuid",
+          "rawType": "DataType.UUID",
+          "primaryKey": true,
+          "nullable": false,
+          "defaultValue": "DataType.UUIDV4"
+        },
+        {
+          "name": "customer_id",
+          "propertyName": "customerId",
+          "type": "integer",
+          "rawType": "DataType.INTEGER",
+          "nullable": false,
+          "references": {
+            "table": "users",
+            "column": "id"
+          }
+        },
+        {
+          "name": "status",
+          "propertyName": "status",
+          "type": "enum",
+          "rawType": "DataType.ENUM('pending', 'paid', 'shipped', 'cancelled')",
+          "nullable": false,
+          "defaultValue": "'pending'"
+        },
+        {
+          "name": "total_amount",
+          "propertyName": "totalAmount",
+          "type": "decimal(12,2)",
+          "rawType": "DataType.DECIMAL(12, 2)",
+          "nullable": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp",
+          "nullable": false
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp",
+          "nullable": false
+        }
+      ],
+      "timestamps": true,
+      "underscored": true
+    },
+    {
+      "name": "profiles",
+      "modelName": "Profile",
+      "sourceFile": "src/database/models/profile.model.ts",
+      "columns": [
+        {
+          "name": "id",
+          "propertyName": "id",
+          "type": "integer",
+          "rawType": "DataType.INTEGER",
+          "primaryKey": true,
+          "autoIncrement": true,
+          "nullable": false
+        },
+        {
+          "name": "user_id",
+          "propertyName": "userId",
+          "type": "integer",
+          "rawType": "DataType.INTEGER",
+          "nullable": false,
+          "unique": true,
+          "references": {
+            "table": "users",
+            "column": "id"
+          }
+        },
+        {
+          "name": "bio",
+          "propertyName": "bio",
+          "type": "text",
+          "rawType": "DataType.TEXT",
+          "nullable": true
+        },
+        {
+          "name": "avatar_url",
+          "propertyName": "avatarUrl",
+          "type": "varchar(255)",
+          "rawType": "DataType.STRING(255)",
+          "nullable": true
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp",
+          "nullable": false
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp",
+          "nullable": false
+        }
+      ],
+      "timestamps": true,
+      "underscored": true
+    },
+    {
+      "name": "roles",
+      "modelName": "Role",
+      "sourceFile": "src/database/models/role.model.ts",
+      "columns": [
+        {
+          "name": "id",
+          "propertyName": "id",
+          "type": "integer",
+          "rawType": "DataType.INTEGER",
+          "primaryKey": true,
+          "autoIncrement": true,
+          "nullable": false
+        },
+        {
+          "name": "name",
+          "propertyName": "name",
+          "type": "varchar(64)",
+          "rawType": "DataType.STRING(64)",
+          "nullable": false,
+          "unique": true
+        }
+      ],
+      "timestamps": false
+    },
+    {
+      "name": "user_roles",
+      "modelName": "UserRole",
+      "sourceFile": "src/database/models/user-role.model.ts",
+      "columns": [
+        {
+          "name": "user_id",
+          "propertyName": "userId",
+          "type": "integer",
+          "rawType": "DataType.INTEGER",
+          "primaryKey": true,
+          "nullable": false,
+          "references": {
+            "table": "users",
+            "column": "id"
+          }
+        },
+        {
+          "name": "role_id",
+          "propertyName": "roleId",
+          "type": "integer",
+          "rawType": "DataType.INTEGER",
+          "primaryKey": true,
+          "nullable": false,
+          "references": {
+            "table": "roles",
+            "column": "id"
+          }
+        },
+        {
+          "name": "assigned_at",
+          "propertyName": "assignedAt",
+          "type": "timestamp",
+          "rawType": "DataType.DATE",
+          "nullable": false,
+          "defaultValue": "DataType.NOW"
+        }
+      ],
+      "isThrough": true,
+      "timestamps": false,
+      "underscored": true
+    },
+    {
+      "name": "users",
+      "modelName": "User",
+      "sourceFile": "src/database/models/user.model.ts",
+      "columns": [
+        {
+          "name": "id",
+          "propertyName": "id",
+          "type": "integer",
+          "rawType": "DataType.INTEGER",
+          "primaryKey": true,
+          "autoIncrement": true,
+          "nullable": false
+        },
+        {
+          "name": "email",
+          "propertyName": "email",
+          "type": "varchar(255)",
+          "rawType": "DataType.STRING(255)",
+          "nullable": false,
+          "unique": true
+        },
+        {
+          "name": "full_name",
+          "propertyName": "fullName",
+          "type": "varchar(120)",
+          "rawType": "DataType.STRING(120)",
+          "nullable": false
+        },
+        {
+          "name": "is_active",
+          "propertyName": "isActive",
+          "type": "boolean",
+          "rawType": "DataType.BOOLEAN",
+          "nullable": false,
+          "defaultValue": "true"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp",
+          "nullable": false
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp",
+          "nullable": false
+        }
+      ],
+      "timestamps": true,
+      "underscored": true
+    }
+  ],
+  "relationships": [
+    {
+      "id": "catalog_products.id-\u003eorder_items.product_id",
+      "fromTable": "catalog_products",
+      "fromColumn": "id",
+      "toTable": "order_items",
+      "toColumn": "product_id",
+      "cardinality": "one-to-many",
+      "label": "product",
+      "source": "entity-association"
+    },
+    {
+      "id": "categories.id-\u003ecatalog_products.category_id",
+      "fromTable": "categories",
+      "fromColumn": "id",
+      "toTable": "catalog_products",
+      "toColumn": "category_id",
+      "cardinality": "one-to-many",
+      "label": "category",
+      "source": "entity-association"
+    },
+    {
+      "id": "categories.id-\u003ecategories.parent_id",
+      "fromTable": "categories",
+      "fromColumn": "id",
+      "toTable": "categories",
+      "toColumn": "parent_id",
+      "cardinality": "one-to-many",
+      "label": "parent",
+      "optional": true,
+      "source": "entity-association"
+    },
+    {
+      "id": "orders.id-\u003eorder_items.order_id",
+      "fromTable": "orders",
+      "fromColumn": "id",
+      "toTable": "order_items",
+      "toColumn": "order_id",
+      "cardinality": "one-to-many",
+      "label": "order",
+      "source": "entity-association"
+    },
+    {
+      "id": "roles.id-\u003euser_roles.role_id",
+      "fromTable": "roles",
+      "fromColumn": "id",
+      "toTable": "user_roles",
+      "toColumn": "role_id",
+      "cardinality": "one-to-many",
+      "label": "users",
+      "throughTable": "user_roles",
+      "source": "entity-association"
+    },
+    {
+      "id": "users.id-\u003eorders.customer_id",
+      "fromTable": "users",
+      "fromColumn": "id",
+      "toTable": "orders",
+      "toColumn": "customer_id",
+      "cardinality": "one-to-many",
+      "label": "customer",
+      "source": "entity-association"
+    },
+    {
+      "id": "users.id-\u003eprofiles.user_id",
+      "fromTable": "users",
+      "fromColumn": "id",
+      "toTable": "profiles",
+      "toColumn": "user_id",
+      "cardinality": "one-to-one",
+      "label": "user",
+      "source": "entity-association"
+    },
+    {
+      "id": "users.id-\u003euser_roles.user_id",
+      "fromTable": "users",
+      "fromColumn": "id",
+      "toTable": "user_roles",
+      "toColumn": "user_id",
+      "cardinality": "one-to-many",
+      "label": "roles",
+      "throughTable": "user_roles",
+      "source": "entity-association"
+    }
+  ],
+  "warnings": [
+    {
+      "code": "RECONCILE_MISSING_COLUMN_IN_SOURCE",
+      "severity": "warn",
+      "message": "Column orders.tracking_code exists in migrations but is missing from entities"
+    },
+    {
+      "code": "MIGRATION_RAW_SQL",
+      "severity": "warn",
+      "file": "src/database/migrations/20260103000003-alter-orders-and-dynamic.ts",
+      "line": 24,
+      "message": "Raw SQL query detected in migration; DDL changes inside raw SQL strings are not statically applied.",
+      "hint": "Use database introspection (--source database) or execute migrations in an isolated temporary database to capture raw SQL DDL."
+    }
+  ]
+}

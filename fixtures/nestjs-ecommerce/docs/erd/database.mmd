@@ -1,0 +1,73 @@
+erDiagram
+    catalog_products {
+        integer id PK "auto_increment"
+        varchar(64) sku UK "NOT NULL"
+        varchar(200) title "NOT NULL"
+        decimal(10_2) price "NOT NULL"
+        integer stock "NOT NULL, default: 0"
+        integer category_id FK "NOT NULL"
+        timestamp created_at "NOT NULL"
+        timestamp updated_at "NOT NULL"
+    }
+
+    categories {
+        integer id PK "auto_increment"
+        varchar(100) name "NOT NULL"
+        integer parent_id FK "nullable"
+        timestamp created_at "NOT NULL"
+        timestamp updated_at "NOT NULL"
+    }
+
+    order_items {
+        uuid order_id PK,FK
+        integer product_id PK,FK
+        integer quantity "NOT NULL"
+        decimal(10_2) unit_price "NOT NULL"
+    }
+
+    orders {
+        uuid id PK "default: DataType.UUIDV4"
+        integer customer_id FK "NOT NULL"
+        enum status "NOT NULL, default: 'pending'"
+        decimal(12_2) total_amount "NOT NULL"
+        timestamp created_at "NOT NULL"
+        timestamp updated_at "NOT NULL"
+    }
+
+    profiles {
+        integer id PK "auto_increment"
+        integer user_id FK,UK "NOT NULL"
+        text bio "nullable"
+        varchar(255) avatar_url "nullable"
+        timestamp created_at "NOT NULL"
+        timestamp updated_at "NOT NULL"
+    }
+
+    roles {
+        integer id PK "auto_increment"
+        varchar(64) name UK "NOT NULL"
+    }
+
+    user_roles {
+        integer user_id PK,FK
+        integer role_id PK,FK
+        timestamp assigned_at "NOT NULL, default: DataType.NOW"
+    }
+
+    users {
+        integer id PK "auto_increment"
+        varchar(255) email UK "NOT NULL"
+        varchar(120) full_name "NOT NULL"
+        boolean is_active "NOT NULL, default: true"
+        timestamp created_at "NOT NULL"
+        timestamp updated_at "NOT NULL"
+    }
+
+    catalog_products ||--o{ order_items : "product"
+    categories ||--o{ catalog_products : "category"
+    categories |o--o{ categories : "parent"
+    orders ||--o{ order_items : "order"
+    roles ||--o{ user_roles : "users"
+    users ||--o{ orders : "customer"
+    users ||--|| profiles : "user"
+    users ||--o{ user_roles : "roles"

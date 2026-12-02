@@ -1,0 +1,57 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+# Binary hasil kompilasi (programs dan plugins)
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# Binary spesifik nama proyek (sesuaikan jika perlu)
+# /bin/
+# /dist/
+# main
+
+# File binary hasil test (dibuat oleh `go test -c`)
+*.test
+
+# Output hasil go coverage tool
+*.out
+coverage.txt
+coverage.html
+
+# Folder vendor (hapus baris ini jika kamu sengaja menyimpan vendor di repo)
+vendor/
+
+# Go workspace file (jika menggunakan multi-module workspace lokal)
+go.work
+go.work.sum
+
+# Environment variables & konfigurasi sensitif
+.env
+.env.local
+.env.*.local
+
+# File temporary & build cache lokal
+tmp/
+temp/
+*.log
+
+# IDE & Editor
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db

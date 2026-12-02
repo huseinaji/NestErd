@@ -1,0 +1,6 @@
+{
+  "name": "NestERD",
+  "description": "Standalone Go CLI tool for generating Mermaid and DBML ERDs from NestJS Sequelize projects.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

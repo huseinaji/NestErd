@@ -1,0 +1,88 @@
+Project "nestjs-ecommerce-sample" {
+  database_type: 'PostgreSQL'
+}
+
+Table catalog_products {
+  id integer [pk, increment, not null]
+  sku varchar(64) [not null, unique]
+  title varchar(200) [not null]
+  price decimal(10,2) [not null]
+  stock integer [not null, default: 0]
+  category_id integer [not null]
+  created_at timestamp [not null]
+  updated_at timestamp [not null]
+
+  Indexes {
+    title [name: 'idx_product_title']
+  }
+}
+
+Table categories {
+  id integer [pk, increment, not null]
+  name varchar(100) [not null]
+  parent_id integer [null]
+  created_at timestamp [not null]
+  updated_at timestamp [not null]
+}
+
+Table order_items {
+  order_id uuid [not null]
+  product_id integer [not null]
+  quantity integer [not null]
+  unit_price decimal(10,2) [not null]
+
+  Indexes {
+    (order_id, product_id) [pk]
+  }
+}
+
+Table orders {
+  id uuid [pk, not null, default: `DataType.UUIDV4`]
+  customer_id integer [not null]
+  status enum [not null, default: 'pending']
+  total_amount decimal(12,2) [not null]
+  created_at timestamp [not null]
+  updated_at timestamp [not null]
+}
+
+Table profiles {
+  id integer [pk, increment, not null]
+  user_id integer [not null, unique]
+  bio text [null]
+  avatar_url varchar(255) [null]
+  created_at timestamp [not null]
+  updated_at timestamp [not null]
+}
+
+Table roles {
+  id integer [pk, increment, not null]
+  name varchar(64) [not null, unique]
+}
+
+Table user_roles {
+  user_id integer [not null]
+  role_id integer [not null]
+  assigned_at timestamp [not null, default: `DataType.NOW`]
+
+  Indexes {
+    (user_id, role_id) [pk]
+  }
+}
+
+Table users {
+  id integer [pk, increment, not null]
+  email varchar(255) [not null, unique]
+  full_name varchar(120) [not null]
+  is_active boolean [not null, default: true]
+  created_at timestamp [not null]
+  updated_at timestamp [not null]
+}
+
+Ref: order_items.product_id > catalog_products.id
+Ref: catalog_products.category_id > categories.id
+Ref: categories.parent_id > categories.id
+Ref: order_items.order_id > orders.id
+Ref: user_roles.role_id > roles.id
+Ref: orders.customer_id > users.id
+Ref: profiles.user_id - users.id
+Ref: user_roles.user_id > users.id
